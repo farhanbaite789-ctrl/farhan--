@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Study - Farhan</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #e8e4df;
+            min-height: 100vh;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .paper {
+            background: #faf8f5;
+            width: 100%;
+            max-width: 750px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0dcd7;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #d4d0cb;
+            padding-bottom: 0.5rem;
+        }
+
+        .title {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #5c5a57;
+            letter-spacing: 0.05em;
+        }
+
+        .date-field input {
+            border: none;
+            border-bottom: 1px solid #c4c0bb;
+            background: transparent;
+            font-family: inherit;
+            padding: 0.25rem;
+            width: 130px;
+            color: #6b6966;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            border: 1px solid #d4d0cb;
+        }
+
+        .info-label {
+            padding: 0.4rem 0.6rem;
+            border-right: 1px solid #d4d0cb;
+            min-width: 100px;
+            font-size: 0.85rem;
+            background: #f5f3f0;
+            color: #7a7875;
+        }
+
+        .info-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 0.4rem;
+            font-family: inherit;
+            color: #5c5a57;
+        }
+
+        .lists-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .list-box h3 {
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+            color: #6b6966;
+        }
+
+        .list-item {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 0.3rem;
+            border-bottom: 1px solid #e0dcd7;
+        }
+
+        .list-item span {
+            color: #9a9692;
+        }
+
+        .list-item input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 0.3rem;
+            font-family: inherit;
+            color: #5c5a57;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+            font-size: 0.8rem;
+            color: #7a7875;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+        }
+
+        .selector {
+            background: #f5f3f0;
+            border: 1px solid #d4d0cb;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .selector-title {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            color: #7a7875;
+        }
+
+        .subject-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            justify-content: center;
+        }
+
+        .sub-btn {
+            padding: 0.4rem 0.8rem;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            cursor: pointer;
+            color: white;
+            transition: all 0.2s;
+        }
+
+        .sub-btn:hover {
+            opacity: 0.85;
+        }
+
+        .sub-btn.active {
+            border-color: #5c5a57;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-aca {
+            background: #7c9eb2;
+        }
+
+        .btn-qur {
+            background: #8fae91;
+        }
+
+        .btn-eng {
+            background: #a89cc8;
+        }
+
+        .btn-mat {
+            background: #d4a574;
+        }
+
+        .btn-ind {
+            background: #c9857a;
+        }
+
+        .btn-mtg {
+            background: #c296a8;
+        }
+
+        .btn-clr {
+            background: #9a9692;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #d4d0cb;
+            font-size: 0.85rem;
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            border: 1px solid #e0dcd7;
+            padding: 0.3rem;
+            text-align: center;
+        }
+
+        .schedule-table th {
+            background: #f5f3f0;
+            font-weight: 500;
+            color: #7a7875;
+        }
+
+        .schedule-table th:first-child {
+            width: 30px;
+        }
+
+        .schedule-table th:nth-child(2) {
+            width: 180px;
+            text-align: left;
+        }
+
+        .schedule-table th:nth-child(3) {
+            width: 55px;
+        }
+
+        .time-cell {
+            background: #faf8f5;
+            font-weight: 500;
+            color: #7a7875;
+        }
+
+        .check-cell input {
+            width: 14px;
+            height: 14px;
+            accent-color: #8fae91;
+        }
+
+        .detail-cell {
+            text-align: left;
+            padding: 0.2rem 0.4rem;
+        }
+
+        .subject-tag {
+            display: inline-block;
+            padding: 0.1rem 0.35rem;
+            border-radius: 2px;
+            font-size: 0.65rem;
+            color: white;
+            margin: 1px;
+        }
+
+        .tag-aca {
+            background: #7c9eb2;
+        }
+
+        .tag-qur {
+            background: #8fae91;
+        }
+
+        .tag-eng {
+            background: #a89cc8;
+        }
+
+        .tag-mat {
+            background: #d4a574;
+        }
+
+        .tag-ind {
+            background: #c9857a;
+        }
+
+        .tag-mtg {
+            background: #c296a8;
+        }
+
+        .slot-cell {
+            cursor: pointer;
+            min-width: 26px;
+            height: 20px;
+            background: #f5f3f0;
+        }
+
+        .slot-cell:hover {
+            background: #e8e4df;
+        }
+
+        .slot-cell.aca {
+            background: #7c9eb2;
+        }
+
+        .slot-cell.qur {
+            background: #8fae91;
+        }
+
+        .slot-cell.eng {
+            background: #a89cc8;
+        }
+
+        .slot-cell.mat {
+            background: #d4a574;
+        }
+
+        .slot-cell.ind {
+            background: #c9857a;
+        }
+
+        .slot-cell.mtg {
+            background: #c296a8;
+        }
+
+        .total-row {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #7a7875;
+        }
+
+        .total-row input {
+            border: none;
+            border-bottom: 1px solid #c4c0bb;
+            background: transparent;
+            width: 100px;
+            text-align: center;
+            font-weight: 500;
+            color: #5c5a57;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            font-family: inherit;
+            cursor: pointer;
+            color: white;
+            font-size: 0.85rem;
+        }
+
+        .btn-save {
+            background: #8fae91;
+        }
+
+        .btn-img {
+            background: #a89cc8;
+        }
+
+        .btn-print {
+            background: #7c9eb2;
+        }
+
+        .btn-clear {
+            background: #c9857a;
+        }
+
+        .btn-export {
+            background: #d4a574;
+        }
+
+        .btn-import {
+            background: #7c9eb2;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .paper {
+                box-shadow: none;
+                border: none;
+            }
+
+            .buttons,
+            .selector {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="paper" id="paperContent">
+        <div class="header">
+            <h1 class="title">FARHAN'S DAILY STUDY</h1>
+            <div class="date-field">Date: <input type="date" id="studyDate"></div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-row"><span class="info-label">Wake-up time</span><input type="time" class="info-input"
+                    id="wakeTime"></div>
+            <div class="info-row"><span class="info-label">Weather</span><input type="text" class="info-input"
+                    id="weather"></div>
+            <div class="info-row"><span class="info-label">Bed time</span><input type="time" class="info-input"
+                    id="bedTime"></div>
+            <div class="info-row"><span class="info-label">Mood</span><input type="text" class="info-input" id="mood">
+            </div>
+        </div>
+
+        <div class="lists-grid">
+            <div class="list-box">
+                <h3>Must do</h3>
+                <div class="list-item"><span>1.</span><input type="text" id="must1"></div>
+                <div class="list-item"><span>2.</span><input type="text" id="must2"></div>
+                <div class="list-item"><span>3.</span><input type="text" id="must3"></div>
+            </div>
+            <div class="list-box">
+                <h3>Could do</h3>
+                <div class="list-item"><span>1.</span><input type="text" id="could1"></div>
+                <div class="list-item"><span>2.</span><input type="text" id="could2"></div>
+                <div class="list-item"><span>3.</span><input type="text" id="could3"></div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-dot" style="background:#7c9eb2"></div> Academic
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:#8fae91"></div> Al-Quran
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:#a89cc8"></div> English
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:#d4a574"></div> Math
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:#c9857a"></div> Indonesia
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:#c296a8"></div> Meeting
+            </div>
+        </div>
+
+        <div class="selector" id="selectorBox">
+            <div class="selector-title">เลือกวิชา แล้วคลิกช่องเวลา</div>
+            <div class="subject-btns">
+                <button class="sub-btn btn-aca" onclick="sel('aca',this)">Academic</button>
+                <button class="sub-btn btn-qur" onclick="sel('qur',this)">Al-Quran</button>
+                <button class="sub-btn btn-eng" onclick="sel('eng',this)">English</button>
+                <button class="sub-btn btn-mat" onclick="sel('mat',this)">Math</button>
+                <button class="sub-btn btn-ind" onclick="sel('ind',this)">Indonesia</button>
+                <button class="sub-btn btn-mtg" onclick="sel('mtg',this)">Meeting</button>
+                <button class="sub-btn btn-clr" onclick="sel('clr',this)">ลบ</button>
+            </div>
+        </div>
+
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>✓</th>
+                    <th>Plan / Detail</th>
+                    <th>Time</th>
+                    <th colspan="6">10 นาที × 6</th>
+                </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+        </table>
+
+        <div class="total-row">Total: <input type="text" id="total" readonly value="0 นาที"></div>
+
+        <div class="buttons" id="buttonsBox">
+            <button class="btn btn-save" onclick="save()">💾 บันทึก</button>
+            <button class="btn btn-img" onclick="saveAsImage()">🖼️ เซฟรูป</button>
+            <button class="btn btn-export" onclick="exportData()">📤 Export</button>
+            <button class="btn btn-import" onclick="document.getElementById('importFile').click()">📥 Import</button>
+            <input type="file" id="importFile" class="file-input" accept=".json" onchange="importData(event)">
+            <button class="btn btn-print" onclick="window.print()">🖨️ พิมพ์</button>
+            <button class="btn btn-clear" onclick="clr()">🗑️ ล้าง</button>
+        </div>
+    </div>
+
+    <script>
+        let cur = null;
+        const subjectNames = { aca: 'Academic', qur: 'Al-Quran', eng: 'English', mat: 'Math', ind: 'Indonesia', mtg: 'Meeting' };
+
+        function sel(s, btn) {
+            cur = s;
+            document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function apply(cell, hour) {
+            if (!cur) return alert('เลือกวิชาก่อน');
+            if (cur === 'clr') { cell.className = 'slot-cell'; cell.dataset.sub = ''; }
+            else { cell.className = `slot-cell ${cur}`; cell.dataset.sub = cur; }
+            updateRowDetail(hour);
+            updateTotal();
+        }
+
+        function updateRowDetail(hour) {
+            const slots = document.querySelectorAll(`.slot-cell[data-h="${hour}"]`);
+            const detailCell = document.querySelector(`.detail-cell[data-h="${hour}"]`);
+            const usedSubs = new Set();
+            slots.forEach(s => { if (s.dataset.sub) usedSubs.add(s.dataset.sub); });
+            let html = '';
+            usedSubs.forEach(sub => { html += `<span class="subject-tag tag-${sub}">${subjectNames[sub]}</span>`; });
+            detailCell.innerHTML = html || '<span style="color:#bbb">—</span>';
+        }
+
+        function updateTotal() {
+            const filled = document.querySelectorAll('.slot-cell[data-sub]:not([data-sub=""])').length;
+            const mins = filled * 10;
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            document.getElementById('total').value = h > 0 ? `${h} ชม. ${m} นาที` : `${m} นาที`;
+        }
+
+        function genTable() {
+            const body = document.getElementById('scheduleBody');
+            for (let h = 3; h <= 23; h++) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="check-cell"><input type="checkbox" data-h="${h}"></td>
+                    <td class="detail-cell" data-h="${h}"><span style="color:#bbb">—</span></td>
+                    <td class="time-cell">${h.toString().padStart(2, '0')}:00</td>
+                    <td class="slot-cell" data-h="${h}" data-t="${h}0" onclick="apply(this,${h})"></td>
+                    <td class="slot-cell" data-h="${h}" data-t="${h}1" onclick="apply(this,${h})"></td>
+                    <td class="slot-cell" data-h="${h}" data-t="${h}2" onclick="apply(this,${h})"></td>
+                    <td class="slot-cell" data-h="${h}" data-t="${h}3" onclick="apply(this,${h})"></td>
+                    <td class="slot-cell" data-h="${h}" data-t="${h}4" onclick="apply(this,${h})"></td>
+                    <td class="slot-cell" data-h="${h}" data-t="${h}5" onclick="apply(this,${h})"></td>
+                `;
+                body.appendChild(tr);
+            }
+        }
+
+        // Save as Image
+        function saveAsImage() {
+            const selector = document.getElementById('selectorBox');
+            const buttons = document.getElementById('buttonsBox');
+
+            // Hide buttons temporarily
+            selector.style.display = 'none';
+            buttons.style.display = 'none';
+
+            const paper = document.getElementById('paperContent');
+
+            html2canvas(paper, {
+                backgroundColor: '#faf8f5',
+                scale: 2,
+                useCORS: true
+            }).then(canvas => {
+                // Restore buttons
+                selector.style.display = 'block';
+                buttons.style.display = 'flex';
+
+                // Download
+                const link = document.createElement('a');
+                const date = document.getElementById('studyDate').value || 'daily-study';
+                link.download = `daily-study-${date}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                alert('✓ เซฟรูปสำเร็จ!');
+            }).catch(err => {
+                selector.style.display = 'block';
+                buttons.style.display = 'flex';
+                alert('เกิดข้อผิดพลาด: ' + err.message);
+            });
+        }
+
+        function save() {
+            const data = {
+                date: document.getElementById('studyDate').value,
+                wakeTime: document.getElementById('wakeTime').value,
+                bedTime: document.getElementById('bedTime').value,
+                weather: document.getElementById('weather').value,
+                mood: document.getElementById('mood').value,
+                must1: document.getElementById('must1').value,
+                must2: document.getElementById('must2').value,
+                must3: document.getElementById('must3').value,
+                could1: document.getElementById('could1').value,
+                could2: document.getElementById('could2').value,
+                could3: document.getElementById('could3').value,
+                slots: {}, checks: {}
+            };
+            document.querySelectorAll('.slot-cell').forEach(c => { if (c.dataset.sub) data.slots[c.dataset.t] = c.dataset.sub; });
+            document.querySelectorAll('.check-cell input').forEach(c => { if (c.checked) data.checks[c.dataset.h] = true; });
+            localStorage.setItem('farhanDS3', JSON.stringify(data));
+            alert('✓ บันทึกสำเร็จ');
+        }
+
+        // Export data as JSON file
+        function exportData() {
+            const data = {
+                date: document.getElementById('studyDate').value,
+                wakeTime: document.getElementById('wakeTime').value,
+                bedTime: document.getElementById('bedTime').value,
+                weather: document.getElementById('weather').value,
+                mood: document.getElementById('mood').value,
+                must1: document.getElementById('must1').value,
+                must2: document.getElementById('must2').value,
+                must3: document.getElementById('must3').value,
+                could1: document.getElementById('could1').value,
+                could2: document.getElementById('could2').value,
+                could3: document.getElementById('could3').value,
+                slots: {}, checks: {}
+            };
+            document.querySelectorAll('.slot-cell').forEach(c => { if (c.dataset.sub) data.slots[c.dataset.t] = c.dataset.sub; });
+            document.querySelectorAll('.check-cell input').forEach(c => { if (c.checked) data.checks[c.dataset.h] = true; });
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `farhan-study-${data.date || 'backup'}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            alert('✓ Export สำเร็จ! นำไฟล์ไปใช้เครื่องอื่นได้');
+        }
+
+        // Import data from JSON file
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+
+                    // Apply data
+                    if (data.date) document.getElementById('studyDate').value = data.date;
+                    if (data.wakeTime) document.getElementById('wakeTime').value = data.wakeTime;
+                    if (data.bedTime) document.getElementById('bedTime').value = data.bedTime;
+                    if (data.weather) document.getElementById('weather').value = data.weather;
+                    if (data.mood) document.getElementById('mood').value = data.mood;
+                    if (data.must1) document.getElementById('must1').value = data.must1;
+                    if (data.must2) document.getElementById('must2').value = data.must2;
+                    if (data.must3) document.getElementById('must3').value = data.must3;
+                    if (data.could1) document.getElementById('could1').value = data.could1;
+                    if (data.could2) document.getElementById('could2').value = data.could2;
+                    if (data.could3) document.getElementById('could3').value = data.could3;
+
+                    const hrs = new Set();
+                    if (data.slots) Object.keys(data.slots).forEach(t => {
+                        const c = document.querySelector(`.slot-cell[data-t="${t}"]`);
+                        if (c) { c.className = `slot-cell ${data.slots[t]}`; c.dataset.sub = data.slots[t]; hrs.add(c.dataset.h); }
+                    });
+                    hrs.forEach(h => updateRowDetail(parseInt(h)));
+
+                    if (data.checks) Object.keys(data.checks).forEach(h => {
+                        const c = document.querySelector(`.check-cell input[data-h="${h}"]`);
+                        if (c) c.checked = true;
+                    });
+
+                    updateTotal();
+                    localStorage.setItem('farhanDS3', JSON.stringify(data));
+                    alert('✓ Import สำเร็จ!');
+                } catch (err) {
+                    alert('❌ ไฟล์ไม่ถูกต้อง');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function load() {
+            const s = localStorage.getItem('farhanDS3');
+            if (!s) return;
+            const d = JSON.parse(s);
+            if (d.date) document.getElementById('studyDate').value = d.date;
+            if (d.wakeTime) document.getElementById('wakeTime').value = d.wakeTime;
+            if (d.bedTime) document.getElementById('bedTime').value = d.bedTime;
+            if (d.weather) document.getElementById('weather').value = d.weather;
+            if (d.mood) document.getElementById('mood').value = d.mood;
+            if (d.must1) document.getElementById('must1').value = d.must1;
+            if (d.must2) document.getElementById('must2').value = d.must2;
+            if (d.must3) document.getElementById('must3').value = d.must3;
+            if (d.could1) document.getElementById('could1').value = d.could1;
+            if (d.could2) document.getElementById('could2').value = d.could2;
+            if (d.could3) document.getElementById('could3').value = d.could3;
+            const hrs = new Set();
+            if (d.slots) Object.keys(d.slots).forEach(t => {
+                const c = document.querySelector(`.slot-cell[data-t="${t}"]`);
+                if (c) { c.className = `slot-cell ${d.slots[t]}`; c.dataset.sub = d.slots[t]; hrs.add(c.dataset.h); }
+            });
+            hrs.forEach(h => updateRowDetail(parseInt(h)));
+            if (d.checks) Object.keys(d.checks).forEach(h => {
+                const c = document.querySelector(`.check-cell input[data-h="${h}"]`);
+                if (c) c.checked = true;
+            });
+            updateTotal();
+        }
+
+        function clr() { if (confirm('ล้างข้อมูลทั้งหมด?')) { localStorage.removeItem('farhanDS3'); location.reload(); } }
+
+        document.getElementById('studyDate').value = new Date().toISOString().split('T')[0];
+        genTable();
+        load();
+    </script>
+</body>
+
+</html>
